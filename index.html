@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b2b">
+<title>CHRONO-POLIS | The City That Never Becomes Obsolete</title>
+<style>
+:root{--bg:#071b2b;--panel:#102b40;--panel2:#15364d;--ink:#eaf5f8;--muted:#a9c0cc;--cyan:#52e0d0;--gold:#ffc86b;--red:#ff7777;--line:#2b5065;--green:#7ce0a3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 75% 0%,#143a50 0,#071b2b 42%);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.55}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1180px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:20;background:#071b2bee;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{height:66px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:900;letter-spacing:2px;color:white}.brand span{color:var(--cyan)}nav{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}nav a{color:var(--muted)}
+.btn{border:1px solid var(--cyan);background:var(--cyan);color:#05202a;padding:10px 15px;border-radius:9px;font-weight:800;cursor:pointer}.btn.secondary{background:transparent;color:var(--cyan)}.btn.gold{background:var(--gold);border-color:var(--gold);color:#251a06}
+.hero{padding:72px 0 54px;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:2px;font-weight:800;text-transform:uppercase}.hero h1{font-size:clamp(42px,6vw,72px);line-height:.98;letter-spacing:-2px;margin:14px 0}.hero h1 em{font-style:normal;color:var(--cyan)}.lead{font-size:18px;color:var(--muted);max-width:620px}.pills{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}.pill{border:1px solid var(--line);border-radius:100px;padding:6px 11px;color:var(--muted);font-size:12px}
+.city-art{background:linear-gradient(145deg,#12334a,#091f30);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 25px 80px #0005}.city-art svg{width:100%;height:auto;display:block}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0 45px}.stat,.card{background:linear-gradient(150deg,#123149,#0d2639);border:1px solid var(--line);border-radius:16px;padding:18px}.stat strong{display:block;font-size:26px;color:var(--cyan)}.stat small{color:var(--muted)}
+section{padding:52px 0;border-top:1px solid #244357}.section-head{max-width:760px;margin-bottom:25px}.section-head h2{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:8px 0}.section-head p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.grid.two{grid-template-columns:repeat(2,1fr)}.card h3{margin:5px 0 8px}.card p{color:var(--muted);margin:0}.icon{font-size:26px}.tag{display:inline-block;color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.step{padding:15px;border:1px solid var(--line);border-radius:12px;background:#0c2639}.step b{display:block;color:var(--gold);font-size:12px;margin-bottom:7px}.step span{font-size:13px;color:var(--muted)}
+.simulator{display:grid;grid-template-columns:1fr 1fr;gap:18px}.controls label{display:flex;justify-content:space-between;gap:10px;margin:15px 0 6px;color:var(--muted);font-size:13px}.controls input[type=range]{width:100%;accent-color:var(--cyan)}.readout{font-size:22px;font-weight:800;color:white}.result{border:1px solid var(--line);border-radius:16px;padding:20px;background:#0a2234}.status{font-size:24px;font-weight:900;margin:8px 0}.status.good{color:var(--green)}.status.warn{color:var(--gold)}.status.bad{color:var(--red)}.meter{height:9px;background:#25475a;border-radius:10px;overflow:hidden;margin:9px 0 17px}.meter i{display:block;height:100%;background:var(--cyan);width:50%;transition:width .25s}
+.note{padding:13px 15px;border-left:3px solid var(--gold);background:#332b1d55;color:#e8d8b9;border-radius:0 9px 9px 0;font-size:13px;margin-top:16px}
+.module-stage{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}.module-board{background:#0b2538;border:1px solid var(--line);padding:18px;border-radius:18px}.modules{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:450px;margin:auto}.hex{aspect-ratio:1.15;background:#16415a;clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%);display:grid;place-items:center;text-align:center;font-size:11px;color:#dff9f5;padding:15px;cursor:pointer;border:0}.hex.active{background:#187a78;color:white}.pent{background:#815d27;clip-path:polygon(50% 0,98% 36%,80% 94%,20% 94%,2% 36%)}.module-copy{color:var(--muted)}.module-copy strong{color:white}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}th{color:var(--cyan)}td{color:var(--muted)}.rubric{overflow:auto;border:1px solid var(--line);border-radius:14px}
+.timeline{border-left:2px solid var(--cyan);padding-left:20px}.timeline div{margin:0 0 20px;position:relative}.timeline div:before{content:"";position:absolute;left:-27px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+footer{padding:35px 0;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}.footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+input,textarea{background:#071d2c;color:white;border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit}textarea{width:100%;min-height:75px}.editable{display:inline-block;min-width:100px;border-bottom:1px dashed var(--cyan);padding:0 3px}
+@media(max-width:800px){.hero,.simulator,.module-stage{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}nav{display:none}}
+@media(max-width:520px){.grid,.grid.two{grid-template-columns:1fr}.hero{padding-top:45px}.wrap{padding:0 15px}}
+@media print{header,.btn,.controls input{display:none!important}body{background:white;color:#111}.card,.stat,.result{break-inside:avoid;background:white;color:#111;border:1px solid #bbb}.card p,.section-head p,td{color:#333}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#top">CHRONO<span>•</span>POLIS</a><nav><a href="#challenge">Challenge</a><a href="#city">City systems</a><a href="#ai">AI control</a><a href="#modular">Modularity</a><a href="#impact">Impact</a><a href="#rubric">Judging</a></nav><button class="btn secondary" onclick="window.print()">Print project brief</button></div></header>
+<main id="top">
+<div class="wrap">
+<div class="hero">
+<div><div class="eyebrow">Smart Infrastructure · AI-enhanced prototype</div><h1>THE CITY THAT<br><em>NEVER BECOMES</em><br>OBSOLETE.</h1><p class="lead">A modular future city designed to evolve. Upgrade one building or service module without rebuilding the neighbourhood around it — while intelligent monitoring helps the city respond to changing conditions.</p>
+<div class="pills"><span class="pill">Kreativity Show Junior · Grand Finale</span><span class="pill">Theme: Smart Infrastructure</span><span class="pill">Offline interactive demo</span></div>
+<a class="btn" href="#ai">Explore AI control centre ↓</a> <a class="btn secondary" href="#modular">See modular city</a>
+</div>
+<div class="city-art" aria-label="Stylised smart city illustration">
+<svg viewBox="0 0 620 430" role="img">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1b5369"/><stop offset="1" stop-color="#0b2639"/></linearGradient><linearGradient id="glow"><stop stop-color="#52e0d0"/><stop offset="1" stop-color="#ffc86b"/></linearGradient></defs>
+<rect width="620" height="430" rx="16" fill="url(#sky)"/><circle cx="500" cy="78" r="35" fill="#ffc86b" opacity=".85"/>
+<path d="M30 315 L105 265 180 315 255 260 330 315 405 260 480 315 555 265 610 305 V390 H30Z" fill="#173d53"/>
+<g fill="#225e70" stroke="#52e0d0" stroke-width="2">
+<path d="M65 280V150h75v130Z"/><path d="M155 300V105h95v195Z"/><path d="M270 295V175h70v120Z"/><path d="M365 300V130h90v170Z"/><path d="M475 295V185h75v110Z"/>
+</g><g fill="#ffc86b"><path d="M78 165h14v18H78zm30 0h14v18h-14zm-30 38h14v18H78zm30 0h14v18h-14zM175 125h16v20h-16zm36 0h16v20h-16zm-36 40h16v20h-16zm36 0h16v20h-16zM385 150h16v20h-16zm35 0h16v20h-16z"/></g>
+<path d="M20 340H600" stroke="#52e0d0" stroke-width="5" stroke-dasharray="14 10"/><path d="M50 370H570" stroke="#ffc86b" stroke-width="2" stroke-dasharray="5 9"/>
+<g transform="translate(265 300)"><polygon points="40,0 80,25 65,70 15,70 0,25" fill="#815d27" stroke="#ffc86b" stroke-width="3"/><text x="40" y="40" text-anchor="middle" font-size="12" fill="white" font-weight="bold">SWAP</text></g>
+<g fill="#52e0d0"><circle cx="95" cy="95" r="5"/><circle cx="310" cy="90" r="5"/><circle cx="540" cy="145" r="5"/></g>
+<g stroke="#52e0d0" stroke-width="1.5" opacity=".8" fill="none"><path d="M95 95L200 65 310 90 420 70 540 145"/><path d="M95 95L155 210 310 90 410 210 540 145"/></g>
+<text x="28" y="35" fill="#eaf5f8" font-size="13" letter-spacing="2">CONNECTED · ADAPTABLE · RESILIENT</text>
+</svg>
+</div>
+</div>
+<div class="stats">
+<div class="stat"><strong>01</strong><small>Replaceable pentagon module</small></div><div class="stat"><strong>AI</strong><small>Offline sensor-pattern classifier</small></div><div class="stat"><strong>5</strong><small>Integrated infrastructure concepts</small></div><div class="stat"><strong>₹3,000</strong><small>Indicative physical-model target budget</small></div>
+</div>
+</div>
+
+<section id="challenge"><div class="wrap"><div class="section-head"><div class="eyebrow">01 · The challenge</div><h2>Infrastructure should evolve — not become waste.</h2><p>Urban systems age. Repairs and upgrades can disrupt neighbouring buildings, services and daily life. Cities also face pressure to manage water and energy more intelligently. Chrono-Polis explores a practical design principle: make infrastructure modular, observable and easier to improve.</p></div>
+<div class="grid">
+<div class="card"><div class="icon">🏙️</div><h3>Problem</h3><p>Conventional infrastructure can be difficult to upgrade in small sections. Maintenance may affect nearby services and create avoidable disruption.</p></div>
+<div class="card"><div class="icon">🧩</div><h3>Original solution</h3><p>A modular city layout with repeatable hexagon-inspired buildings and a removable pentagon-shaped service module.</p></div>
+<div class="card"><div class="icon">🧠</div><h3>Finale enhancement</h3><p>An offline AI sensor-pattern classifier analyses city readings, identifies unusual conditions and recommends a response while keeping the original project unchanged.</p></div>
+</div></div></section>
+
+<section id="city"><div class="wrap"><div class="section-head"><div class="eyebrow">02 · Integrated city systems</div><h2>One city. Connected systems.</h2><p>Each feature demonstrates a principle at tabletop scale. Select a system to see its role.</p></div>
+<div class="grid">
+<div class="card"><span class="tag">Energy</span><div class="icon">☀️</div><h3>Solar generation</h3><p>A small panel converts light into electrical energy. Compare output in bright light and shade to demonstrate distributed renewable generation.</p></div>
+<div class="card"><span class="tag">Energy</span><div class="icon">⚙️</div><h3>Kinetic generation</h3><p>A hand-turned DC motor used as a generator converts mechanical movement into a small electrical output, such as an LED demonstration.</p></div>
+<div class="card"><span class="tag">Water</span><div class="icon">💧</div><h3>Water circulation</h3><p>A low-voltage pump moves water through a visible loop to demonstrate distribution and reuse. It is a model, not a drinking-water treatment system.</p></div>
+<div class="card"><span class="tag">Water innovation</span><div class="icon">🌫️</div><h3>Atmospheric moisture</h3><p>A chilled surface condenses moisture from humid air. The collected amount depends on humidity, temperature, surface area and cooling energy.</p></div>
+<div class="card"><span class="tag">Automation</span><div class="icon">💡</div><h3>Adaptive streetlights</h3><p>An LDR detects ambient brightness and switches model streetlights according to the light level, demonstrating demand-based control.</p></div>
+<div class="card"><span class="tag">Automation</span><div class="icon">🚧</div><h3>Smart entry gate</h3><p>An ultrasonic sensor detects an approaching object and a servo moves a model barrier, demonstrating sensor-based access automation.</p></div>
+</div>
+<div class="note">Scale honesty: the physical prototype demonstrates these principles; a small solar panel, hand generator or condensation plate cannot power or supply the water needs of a real city. City-scale performance requires engineering, cost and field validation.</div>
+</div></section>
+
+<section id="ai"><div class="wrap"><div class="section-head"><div class="eyebrow">03 · AI-powered city intelligence</div><h2>Chrono-Polis AI Control Centre</h2><p>Try the offline AI demonstration. Adjust sensor readings and let the built-in nearest-neighbour model classify the city condition and recommend an action. No internet, server or external API is used.</p></div>
+<div class="simulator">
+<div class="card controls">
+<h3>Offline sensor simulation</h3>
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 14px"><span id="feedBadge" class="pill" style="border-color:var(--gold);color:var(--gold)">SIMULATION PAUSED</span><span id="feedCycle" style="font-size:12px;color:var(--muted)">No simulated samples yet</span></div>
+<p style="font-size:12px;color:var(--muted);margin:0 0 12px">Generate changing, locally simulated readings without Wi-Fi, internet or connected sensors. Use this to demonstrate how the AI responds to changing conditions.</p>
+<div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px"><button class="btn" id="startFeed">Start simulated feed</button><button class="btn secondary" id="pauseFeed">Pause feed</button><button class="btn secondary" id="injectEvent">Simulate anomaly</button></div>
+<h3>Sensor readings <span style="font-size:11px;color:var(--gold);font-weight:600">· SIMULATED</span></h3>
+<label>Water reservoir level <b id="waterVal">72%</b></label><input id="water" type="range" min="0" max="100" value="72">
+<label>Moisture / leak sensor <b id="moistVal">12%</b></label><input id="moist" type="range" min="0" max="100" value="12">
+<label>Energy demand <b id="energyVal">48%</b></label><input id="energy" type="range" min="0" max="100" value="48">
+<label>Solar availability <b id="solarVal">76%</b></label><input id="solar" type="range" min="0" max="100" value="76">
+<label>System vibration <b id="vibVal">10%</b></label><input id="vib" type="range" min="0" max="100" value="10">
+<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:18px"><button class="btn" id="analyse">Analyse city condition</button><button class="btn secondary" id="normal">Reset normal</button><button class="btn secondary" id="scenario">Load water-stress scenario</button></div>
+</div>
+<div class="result" aria-live="polite">
+<div class="tag">AI model output · based on current simulated/manual inputs</div><div id="status" class="status good">NORMAL OPERATIONS</div><p id="explain">The sensor pattern is closest to normal operating examples.</p>
+<div class="tag">Recommended response</div><h3 id="recommend">Continue routine monitoring</h3><p id="why" style="color:var(--muted)">No high-priority anomaly is indicated by the current inputs.</p>
+<div class="tag">Model confidence (similarity)</div><div class="readout" id="confidence">—</div><div class="meter"><i id="confidenceBar"></i></div>
+<div class="tag">Nearest training examples</div><p id="neighbors" style="color:var(--muted);font-size:12px">Run analysis to inspect the model result.</p>
+</div>
+</div>
+<div class="note"><b>Demonstration disclosure:</b> The changing values generated by the feed are simulated in the browser. They are not transmitted by physical sensors. The feed is designed to demonstrate the offline AI workflow and response to changing conditions. <br><br><b>How this AI works:</b> the demo uses a small, transparent k-nearest-neighbours (k-NN) classifier. It compares the five input readings with labelled example patterns, finds the three closest examples and selects the majority class. The training examples are illustrative prototype data, not real city measurements. For deployment, the team must collect and label readings from its own tested hardware and validate accuracy.</div>
+<div class="flow" style="margin-top:20px"><div class="step"><b>INPUT</b><span>Water, moisture, demand, solar and vibration readings</span></div><div class="step"><b>PROCESS</b><span>Normalise readings and calculate distance to examples</span></div><div class="step"><b>CLASSIFY</b><span>Choose the majority label among the 3 nearest patterns</span></div><div class="step"><b>OUTPUT</b><span>Condition category and similarity score</span></div><div class="step"><b>ACTION</b><span>Recommend a practical maintenance response</span></div></div>
+</div></section>
+
+<section id="modular"><div class="wrap"><div class="section-head"><div class="eyebrow">04 · Modular innovation</div><h2>Replace one module. Keep the city running.</h2><p>The pentagon-shaped service unit is designed to be independently removed and replaced. Click the central pentagon in the diagram to switch its role.</p></div>
+<div class="module-stage"><div class="module-board"><div class="modules">
+<button class="hex" onclick="selectModule('Housing block','Standard building module')">HOUSING</button><button class="hex" onclick="selectModule('Solar hub','Distributed energy module')">SOLAR HUB</button><button class="hex" onclick="selectModule('Water block','Water circulation module')">WATER</button>
+<button class="hex" onclick="selectModule('Community block','Public service module')">COMMUNITY</button><button class="hex pent active" id="pentButton" onclick="swapModule()">PENTAGON<br>SWAP UNIT</button><button class="hex" onclick="selectModule('Mobility block','Road and access module')">MOBILITY</button>
+</div><p style="text-align:center;color:var(--muted);font-size:12px;margin:18px 0 0">Conceptual modular layout · not a construction drawing</p></div>
+<div class="module-copy"><div class="tag">Selected module</div><h3 id="moduleName" style="color:white">Pentagon service hub</h3><p id="moduleDesc">A removable service module can be exchanged without dismantling adjacent building blocks.</p><p><b>Upgrade sequence</b></p><ol><li>Disconnect the module's labelled low-voltage connector.</li><li>Release the slot, tab or rail joint.</li><li>Lift out the pentagonal unit.</li><li>Fit the upgraded unit and reconnect.</li><li>Run a quick function check.</li></ol><button class="btn gold" onclick="swapModule()">Demonstrate module swap</button></div></div>
+</div></section>
+
+<section id="impact"><div class="wrap"><div class="section-head"><div class="eyebrow">05 · Real-world value</div><h2>Measure what improves.</h2><p>Use this calculator to explore the potential benefit of modular maintenance. These are user-entered assumptions for discussion, not measured project results.</p></div>
+<div class="grid two">
+<div class="card controls"><h3>Illustrative maintenance scenario</h3><label>Conventional repair time (hours) <b id="oldVal">8</b></label><input id="oldTime" type="range" min="1" max="48" value="8"><label>Modular replacement time (hours) <b id="newVal">2</b></label><input id="newTime" type="range" min="1" max="48" value="2"><div class="tag" style="margin-top:16px">Potential time reduction</div><div class="readout" id="saved">75%</div><p style="color:var(--muted);font-size:12px">Calculated from the values entered. Validate using timed prototype trials before claiming real impact.</p></div>
+<div class="card"><div class="tag">Who could benefit?</div><h3>Residents · Maintenance teams · City planners</h3><p>Modular service design may help maintenance teams isolate and replace a faulty unit, reduce the area disturbed during upgrades and make future improvements easier to plan.</p><h3 style="margin-top:20px">Scale-up pathway</h3><p>Standard connectors → durable modular materials → real sensor data → field trials → lifecycle cost and reliability assessment.</p></div>
+</div>
+</div></section>
+
+<section id="method"><div class="wrap"><div class="section-head"><div class="eyebrow">06 · Working methodology</div><h2>From sensor to decision.</h2></div><div class="timeline">
+<div><b>Sense</b><br><span style="color:var(--muted)">Sensors collect water level, moisture, energy demand, solar availability and vibration values.</span></div>
+<div><b>Transmit</b><br><span style="color:var(--muted)">For this no-network demonstration, the browser can generate clearly labelled simulated sensor readings locally. Physical sensor readings would require a separate tested connection and are not represented by the simulation.</span></div>
+<div><b>Analyse</b><br><span style="color:var(--muted)">The local k-NN model compares the input pattern with labelled examples and classifies the nearest condition.</span></div>
+<div><b>Recommend</b><br><span style="color:var(--muted)">The dashboard suggests an action such as inspect a possible leak, check a pump, reduce non-essential load or continue monitoring.</span></div>
+<div><b>Improve</b><br><span style="color:var(--muted)">The team records outcomes, adds verified examples and retests the classifier to improve its reliability.</span></div>
+</div>
+<div class="note">This event version is designed to operate without a network. Its simulated feed runs entirely inside the browser and is clearly identified as simulated; it does not claim to receive physical sensor data.</div>
+</div></section>
+
+<section id="rubric"><div class="wrap"><div class="section-head"><div class="eyebrow">07 · Competition alignment</div><h2>Designed around the finale evaluation rubric.</h2><p>The official finale rubric allocates 100 marks across eight parameters. This site makes the evidence visible; the team must still demonstrate the physical prototype, explain the AI and show real test results.</p></div>
+<div class="rubric"><table><thead><tr><th>Evaluation parameter</th><th>Marks</th><th>Evidence presented on this website</th></tr></thead><tbody>
+<tr><td>Problem Solving & Critical Thinking</td><td>10</td><td>Urban infrastructure challenge, affected users and design rationale</td></tr>
+<tr><td>AI Integration & Intelligent System Design</td><td>15</td><td>Interactive k-NN classifier with offline simulated sensor fluctuations; input → processing → output → recommendation explanation</td></tr>
+<tr><td>STEAM & Computational Thinking</td><td>10</td><td>Sensor systems, energy/water principles, modular geometry and classification logic</td></tr>
+<tr><td>Prototype Functionality & Technical Execution</td><td>15</td><td>System descriptions, operating sequence and offline simulated browser feed; physical testing still required</td></tr>
+<tr><td>Innovation, Practical Implementation & Impact</td><td>15</td><td>Replaceable pentagon module, maintenance concept and scenario calculator</td></tr>
+<tr><td>Communication & Presentation</td><td>15</td><td>Structured project story, visual explanation and demo sequence</td></tr>
+<tr><td>Teamwork & Collaboration</td><td>10</td><td>Team role fields and shared demonstration prompts below</td></tr>
+<tr><td>Synopsis Quality, Design & Documentation</td><td>10</td><td>Structured project information and print-ready page layout</td></tr>
+<tr><td><b>TOTAL</b></td><td><b>100</b></td><td><b>Use actual prototype evidence and team details before judging.</b></td></tr>
+</tbody></table></div>
+</div></section>
+
+<section id="pitch"><div class="wrap"><div class="section-head"><div class="eyebrow">08 · Five-minute finale pitch</div><h2>A clear demonstration sequence.</h2></div><div class="grid">
+<div class="card"><span class="tag">0:00–0:45</span><h3>Problem + original project</h3><p>Introduce the Smart Infrastructure problem and identify the exact project shown in the Zonal Round. State what has been retained.</p></div>
+<div class="card"><span class="tag">0:45–1:35</span><h3>Modular innovation</h3><p>Remove and replace the pentagon unit. Explain how the neighbouring modules remain undisturbed.</p></div>
+<div class="card"><span class="tag">1:35–3:00</span><h3>Working prototype</h3><p>Demonstrate the sensor gate, adaptive streetlight, water loop, solar and kinetic energy features that are physically working.</p></div>
+<div class="card"><span class="tag">3:00–4:15</span><h3>AI demonstration</h3><p>Change a sensor value, run analysis, explain the nearest-neighbour classification and show the recommended action.</p></div>
+<div class="card"><span class="tag">4:15–5:00</span><h3>Impact + future</h3><p>Explain beneficiaries, real-world implementation, limitations and the next validation step.</p></div>
+</div>
+<div class="card" style="margin-top:15px"><h3>Team roles — complete before presentation</h3><p>Team leader: <span class="editable" contenteditable="true">Add name</span> · Hardware & prototype: <span class="editable" contenteditable="true">Add name</span> · AI & software: <span class="editable" contenteditable="true">Add name</span> · Research & presentation: <span class="editable" contenteditable="true">Add name</span></p><p style="font-size:12px">Every member should be able to explain the complete project and participate in the demonstration.</p></div>
+</div></section>
+
+<section id="details"><div class="wrap"><div class="section-head"><div class="eyebrow">09 · Project record</div><h2>Complete your team's submission details.</h2><p>These editable fields are stored only in this page while it is open. Add accurate information before printing or presenting.</p></div>
+<div class="grid two"><div class="card"><label>School name</label><input style="width:100%" placeholder="Enter school name"><label>Team members and classes</label><textarea placeholder="Names · classes"></textarea><label>Team leader</label><input style="width:100%" placeholder="Enter team leader"><label>Kreativity League ID</label><input style="width:100%" placeholder="Enter ID"></div><div class="card"><label>Original Zonal Round project description</label><textarea placeholder="Describe exactly what was presented in the Zonal Round. Do not change the original problem or core solution."></textarea><label>What has changed for the Finale?</label><textarea placeholder="List verified upgrades, especially the functional AI integration."></textarea><label>Actual test results / evidence</label><textarea placeholder="Add measured results, dates, trial counts and observations. Do not enter estimates as measured results."></textarea></div></div>
+<div class="note">Competition rule reminder: retain the original Zonal Round theme, problem statement and core project. The Grand Finale requires a meaningful, functional AI feature. Before the judges evaluate, briefly identify the original project and demonstrate what has changed.</div>
+</div></section>
+</main>
+<footer><div class="wrap footer-row"><div><b>CHRONO-POLIS</b><br>The City That Never Becomes Obsolete · Smart Infrastructure</div><div>Offline-ready project showcase · No external libraries · No internet required<br>Prototype claims must be supported by actual test evidence.</div></div></footer>
+<script>
+/* Offline k-nearest-neighbours classifier.
+   Feature order: water level, moisture, energy demand, solar availability, vibration.
+   Training patterns below are illustrative demo examples; replace with measured labelled samples. */
+const training = [
+[[75,10,45,80,8],"Normal"],[[68,15,50,70,12],"Normal"],[[82,8,40,85,6],"Normal"],[[60,20,55,65,15],"Normal"],[[72,12,48,76,10],"Normal"],
+[[18,12,65,35,12],"Water stress"],[[25,18,60,30,10],"Water stress"],[[12,15,70,25,15],"Water stress"],[[30,10,55,40,8],"Water stress"],
+[[72,88,45,70,12],"Leak risk"],[[65,95,50,60,10],"Leak risk"],[[80,78,40,80,18],"Leak risk"],[[55,85,55,50,15],"Leak risk"],
+[[65,12,95,20,18],"Energy strain"],[[70,10,90,15,15],"Energy strain"],[[55,20,88,25,20],"Energy strain"],[[60,18,98,10,12],"Energy strain"],
+[[70,10,50,70,90],"Mechanical fault"],[[65,15,55,65,82],"Mechanical fault"],[[80,8,45,80,95],"Mechanical fault"],[[55,20,60,50,88],"Mechanical fault"]
+];
+const advice={
+"Normal":["NORMAL OPERATIONS","Continue routine monitoring","The nearest examples show a balanced operating pattern. Continue scheduled checks.","good"],
+"Water stress":["WATER STRESS DETECTED","Inspect reservoir and prioritise essential water use","The water-level pattern is closest to low-reservoir examples. Check the pump, refill source and distribution loop.","warn"],
+"Leak risk":["POSSIBLE LEAK / HIGH MOISTURE","Inspect pipe joints and isolate the affected loop if leakage is confirmed","High moisture readings resemble labelled leak-risk examples. Verify physically before taking action.","bad"],
+"Energy strain":["ENERGY DEMAND ALERT","Reduce non-essential loads and review solar/battery availability","High demand with low solar availability resembles energy-strain examples. Check supply and prioritise critical services.","warn"],
+"Mechanical fault":["MECHANICAL ANOMALY","Inspect pump, motor mounts and moving parts","High vibration resembles mechanical-fault examples. Stop the affected mechanism if unsafe and inspect it.","bad"]
+};
+const ids=["water","moist","energy","solar","vib"], labels=["waterVal","moistVal","energyVal","solarVal","vibVal"];
+function values(){return ids.map(id=>+document.getElementById(id).value)}
+ids.forEach((id,i)=>document.getElementById(id).addEventListener("input",()=>{document.getElementById(labels[i]).textContent=document.getElementById(id).value+"%"}));
+function analyse(){
+ const v=values();
+ const nearest=training.map(([x,label])=>({label,d:Math.sqrt(x.reduce((sum,n,i)=>sum+Math.pow((n-v[i])/100,2),0)),x})).sort((a,b)=>a.d-b.d).slice(0,3);
+ const counts={};nearest.forEach(n=>counts[n.label]=(counts[n.label]||0)+1);
+ const chosen=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];
+ const sim=Math.max(0,Math.round((1-nearest.reduce((s,n)=>s+n.d,0)/3/Math.sqrt(5))*100));
+ const a=advice[chosen];
+ document.getElementById("status").textContent=a[0];document.getElementById("status").className="status "+a[3];
+ document.getElementById("explain").textContent="The three closest labelled examples indicate: "+chosen+". This is a pattern classification, not a certified diagnosis.";
+ document.getElementById("recommend").textContent=a[1];document.getElementById("why").textContent=a[2];
+ document.getElementById("confidence").textContent=sim+"% similarity";document.getElementById("confidenceBar").style.width=sim+"%";
+ document.getElementById("neighbors").textContent=nearest.map((n,i)=>`${i+1}. ${n.label} (distance ${n.d.toFixed(2)})`).join(" · ");
+}
+document.getElementById("analyse").addEventListener("click",analyse);
+document.getElementById("normal").addEventListener("click",()=>{[72,12,48,76,10].forEach((v,i)=>{document.getElementById(ids[i]).value=v;document.getElementById(labels[i]).textContent=v+"%"});analyse()});
+document.getElementById("scenario").addEventListener("click",()=>{[18,12,65,35,12].forEach((v,i)=>{document.getElementById(ids[i]).value=v;document.getElementById(labels[i]).textContent=v+"%"});analyse()});
+analyse();
+
+// Offline simulated feed: all values are generated locally in this browser.
+let feedTimer=null, feedTick=0, eventUntil=0, feedBase=[72,12,48,76,10];
+function clamp(n){return Math.max(0,Math.min(100,Math.round(n)))}
+function setSensorValues(arr){arr.forEach((v,i)=>{const value=clamp(v);document.getElementById(ids[i]).value=value;document.getElementById(labels[i]).textContent=value+"%"});analyse()}
+function setFeedState(running){
+ const badge=document.getElementById('feedBadge');
+ badge.textContent=running?'SIMULATED FEED RUNNING':'SIMULATION PAUSED';
+ badge.style.borderColor=running?'var(--green)':'var(--gold)';
+ badge.style.color=running?'var(--green)':'var(--gold)';
+}
+function feedSample(){
+ feedTick++;
+ const now=Date.now();
+ let vals;
+ if(now<eventUntil){
+   // Deliberate local anomaly sequence for a visible AI response.
+   const phase=Math.floor(feedTick/3)%3;
+   vals=phase===0?[24,16,62,34,14]:phase===1?[68,88,52,58,16]:[61,18,94,19,18];
+ }else{
+   // Small natural-looking fluctuations around a healthy baseline.
+   vals=feedBase.map((base,i)=>base+(Math.random()*10-5)+(i===3?Math.sin(feedTick/5)*5:0));
+ }
+ setSensorValues(vals);
+ document.getElementById('feedCycle').textContent='Sample #'+feedTick+' · Local browser time '+new Date().toLocaleTimeString();
+}
+document.getElementById('startFeed').addEventListener('click',()=>{
+ if(feedTimer)return; feedSample(); feedTimer=setInterval(feedSample,1800); setFeedState(true);
+});
+document.getElementById('pauseFeed').addEventListener('click',()=>{
+ if(feedTimer){clearInterval(feedTimer);feedTimer=null;} setFeedState(false);
+});
+document.getElementById('injectEvent').addEventListener('click',()=>{
+ eventUntil=Date.now()+12000; feedSample();
+ document.getElementById('feedCycle').textContent='Simulated anomaly sequence · Sample #'+feedTick;
+ if(!feedTimer){setFeedState(false)}
+});
+ids.forEach(id=>document.getElementById(id).addEventListener('input',()=>{if(feedTimer){clearInterval(feedTimer);feedTimer=null;setFeedState(false)}}));
+let swap=false;
+function swapModule(){swap=!swap;document.getElementById("moduleName").textContent=swap?"Upgraded water-monitoring module":"Pentagon service hub";document.getElementById("moduleDesc").textContent=swap?"Demonstration state: the original pentagon service module has been exchanged for an upgraded water-monitoring module. Adjacent city blocks remain in place.":"A removable service module can be exchanged without dismantling adjacent building blocks.";document.getElementById("pentButton").innerHTML=swap?"UPGRADED<br>WATER UNIT":"PENTAGON<br>SWAP UNIT"}
+function selectModule(n,d){document.getElementById("moduleName").textContent=n;document.getElementById("moduleDesc").textContent=d+" Select the pentagon to demonstrate its independent replacement."}
+function impact(){let a=+document.getElementById("oldTime").value,b=+document.getElementById("newTime").value;document.getElementById("oldVal").textContent=a;document.getElementById("newVal").textContent=b;document.getElementById("saved").textContent=Math.max(0,Math.round((a-b)/a*100))+"% potential time reduction"}
+["oldTime","newTime"].forEach(id=>document.getElementById(id).addEventListener("input",impact));impact();
+</script>
+</body></html>
